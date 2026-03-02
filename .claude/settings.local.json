@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker exec:*)",
+      "Bash(PGPASSWORD=dataeng123 psql:*)",
+      "Bash(cd \"D:/Learning/DataEng/project\" && python -c \"import psycopg2; conn = psycopg2.connect\\(host='localhost', port=5432, dbname='weather_db', user='dataeng', password='dataeng123'\\); print\\('SUCCESS'\\); conn.close\\(\\)\" 2>&1)",
+      "Bash(grep :5432:*)",
+      "Bash(tasklist:*)",
+      "Bash(cd \"D:/Learning/DataEng/project\" && python -m src.main 2>&1\\\\)"
+    ]
+  }
+}

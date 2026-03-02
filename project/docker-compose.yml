@@ -1,0 +1,71 @@
+# ============================================================
+# DATA ENGINEERING PROJECT — LOCAL DEVELOPMENT STACK
+# ============================================================
+# Run:   docker-compose up -d
+# Stop:  docker-compose down
+# Reset: docker-compose down -v  (deletes all data!)
+# Logs:  docker-compose logs -f postgres
+# ============================================================
+
+services:
+  # ----------------------------------------------------------
+  # PostgreSQL — Our primary database
+  # ----------------------------------------------------------
+  # WHY PostgreSQL?
+  #   - Rich data types (JSONB, arrays, timestamps with timezone)
+  #   - Window functions, CTEs — great for analytics
+  #   - Extensions: PostGIS (geo), TimescaleDB (time-series)
+  #   - Industry standard for data engineering
+  #
+  # ALTERNATIVE: MySQL
+  #   - Simpler, wider hosting support
+  #   - But weaker analytics features (window functions added late)
+  #   - Less strict SQL compliance
+  # ----------------------------------------------------------
+  postgres:
+    image: postgres:16
+    container_name: de_postgres
+    environment:
+      POSTGRES_DB: weather_db
+      POSTGRES_USER: dataeng
+      POSTGRES_PASSWORD: dataeng123
+    ports:
+      - "5433:5432"
+    volumes:
+      # Persist data across container restarts
+      - postgres_data:/var/lib/postgresql/data
+      # Auto-run schema on first start
+      - ./src/database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dataeng -d weather_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ----------------------------------------------------------
+  # pgAdmin — Web UI for PostgreSQL (optional but helpful)
+  # ----------------------------------------------------------
+  # WHY a GUI?
+  #   - Visualize table structures
+  #   - Run ad-hoc SQL queries
+  #   - See query execution plans visually
+  #
+  # Access: http://localhost:5050
+  # Login:  admin@admin.com / admin
+  # ----------------------------------------------------------
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: de_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+    # Named volume — data survives "docker-compose down"
+    # but NOT "docker-compose down -v"

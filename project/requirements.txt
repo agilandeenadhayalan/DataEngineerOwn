@@ -1,0 +1,25 @@
+# ============================================================
+# Phase 1 Dependencies
+# ============================================================
+# Each library is here for a reason — no bloat.
+
+# --- Data Ingestion ---
+requests==2.32.3          # HTTP client for API calls
+python-dotenv==1.0.1      # Load secrets from .env (never hardcode API keys!)
+
+# --- Database ---
+psycopg2-binary==2.9.9    # PostgreSQL driver (binary = no C compiler needed)
+# WHY psycopg2 over SQLAlchemy?
+#   - Direct SQL gives you full control and teaches you SQL properly
+#   - SQLAlchemy is an ORM — it hides SQL behind Python objects
+#   - Learn raw SQL first, then ORMs will make more sense later
+
+# --- Data Handling ---
+pandas==2.2.2             # DataFrames — the bread and butter of data manipulation
+# WHY pandas?
+#   - Industry standard for tabular data in Python
+#   - ALTERNATIVE: Polars (faster, but pandas has more tutorials/resources)
+#   - We'll compare them in Phase 3
+
+# --- Utilities ---
+schedule==1.2.2           # Simple job scheduling (for repeated API calls)
