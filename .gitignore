@@ -1,0 +1,13 @@
+# Debug logs
+firebase-debug.log
+
+# Environment variables
+.env
+.env.local
+
+# Node
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
